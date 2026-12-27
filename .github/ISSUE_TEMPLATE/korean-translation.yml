@@ -1,12 +1,22 @@
-name: 🇰🇷 한국어 번역 오류 및 개선 제보
-description: 어색한 한국어 번역, 오탈자, UI 텍스트 잘림 현상을 제보합니다.
-title: "[번역] "
+name: 🇰🇷 한국어 번역 및 맞춤법 오류 제보
+description: 어색한 번역, 한글 맞춤법(띄어쓰기·오탈자), 외래어 표기 오류 및 UI 텍스트 잘림을 제보합니다.
+title: "[번역/맞춤법] "
 labels: ["translation", "korean"]
 body:
   - type: markdown
     attributes:
       value: |
-        > **안내:** 이 저장소는 한국어 번역 포크입니다. **번역 관련 이슈만 접수**하며, 앱 자체의 버그나 기능 요청은 처리하지 않습니다.
+        > **안내:** 이 저장소는 한국어 번역 포크입니다. **번역 및 한국어 표기 관련 이슈만 접수**하며, 앱 자체의 버그나 기능 요청은 처리하지 않습니다.
+        > * **표기 기준:** 국립국어원 **한글 맞춤법**(제1항 총칙, 제2항 띄어쓰기 등) 및 **외래어 표기법**을 원칙으로 합니다.
+  - type: checkboxes
+    id: issue-type
+    attributes:
+      label: 제보 유형 (해당 항목 모두 선택)
+      options:
+        - label: 오역 및 어색한 문맥 (원문 의미와 다름)
+        - label: 한글 맞춤법 위반 (한글 맞춤법 제1항·제2항 기준 오탈자 및 띄어쓰기 오류)
+        - label: 외래어 표기법 위반 (외래어 표기법 기준 IT 용어 표기 오류)
+        - label: UI 텍스트 잘림 및 줄바꿈 어색함
   - type: input
     id: location
     attributes:
@@ -24,8 +34,8 @@ body:
   - type: textarea
     id: suggested-text
     attributes:
-      label: 수정 제안 및 사유
-      placeholder: 어떻게 바뀌면 좋을지, 혹은 어떤 부분이 어색한지 설명해 주세요.
+      label: 수정 제안 및 사유 (규정 근거 포함 가능)
+      placeholder: "예: '컨텐츠'를 외래어 표기법에 따라 '콘텐츠'로 수정 제안합니다."
     validations:
       required: true
   - type: textarea
