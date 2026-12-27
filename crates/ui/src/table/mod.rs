@@ -89,13 +89,13 @@ pub const ROW_GROUP: &str = "table-row";
 /// The line height, in ems, of a title and of the folded line under it, tighter than body text
 /// so the two read as one entry.
 pub const STACKED_LEADING: f32 = 1.1;
-/// How wide a digit of a row number is in ems of the small text it is set in, and the least a
-/// column of numbers takes for them, which the play glyph under the pointer needs.
+/// How wide a digit of a row number is in ems of the small text it is set in.
 const DIGIT: f32 = 0.64;
-const NUMBER_LEAST: Pixels = px(14.);
-/// The room between the longest number and what follows it, a cover or text.
-const COVER_GAP: Pixels = px(6.);
-const TEXT_GAP: Pixels = px(14.);
+/// The fewest digits a column of numbers leaves room for, so every list under a hundred rows
+/// starts its covers and titles at the same place.
+const DIGITS_LEAST: u32 = 2;
+/// The room between the longest number and whatever follows it.
+const NUMBER_GAP: Pixels = px(14.);
 /// The rule under a row, which its own height includes.
 const ROW_RULE: Pixels = px(1.);
 /// The share of its slot a section heading leaves empty above itself, so it sits against the
@@ -470,6 +470,8 @@ pub struct TableDelegate<S: TableSource> {
     limit: Option<usize>,
     revision: u64,
     locked: Option<&'static [&'static str]>,
+    /// Whether the names of the columns stand over the rows.
+    headed: bool,
 }
 
 impl<S: TableSource> TableDelegate<S> {
@@ -507,6 +509,7 @@ impl<S: TableSource> TableDelegate<S> {
             limit: None,
             revision: 0,
             locked: None,
+            headed: true,
         };
         delegate.reorder(cx);
         delegate
@@ -558,6 +561,21 @@ impl<S: TableSource> TableDelegate<S> {
     pub fn with_column_menu(mut self, locked: &'static [&'static str]) -> Self {
         self.locked = Some(locked);
         self
+    }
+
+    /// Leaves out the names of the columns, for a list too short to sort. The rows start at the
+    /// table's top, and nothing in the table sorts, moves or resizes its columns.
+    pub fn without_head(mut self) -> Self {
+        self.headed = false;
+        self
+    }
+
+    /// How tall the names of the columns stand over the rows, zero without them.
+    fn head_height(&self, window: &Window, cx: &App) -> Pixels {
+        match self.headed {
+            true => snapped(cx.theme().metrics.header, window),
+            false => Pixels::ZERO,
+        }
     }
 
     pub fn with_sort(mut self, field: S::Field, direction: Sort, cx: &App) -> Self {
@@ -781,43 +799,39 @@ impl<S: TableSource> TableDelegate<S> {
 
     fn relayout(&mut self, cx: &App) {
         let blank: Vec<bool> = self.filled.iter().map(|filled| !filled).collect();
-        let laid = |gap: Pixels| {
-            let specs = self.source.columns();
-            let metrics = cx.theme().metrics;
-            // The numbers take the room their digits need, and the rest of the table what is left.
-            let numbers = specs.iter().zip(&blank).find(|(spec, blank)| {
-                spec.numbers() && !**blank && !self.layout.hides(spec, metrics.stacks)
-            });
-            let numbers = numbers.map(|(spec, _)| spec);
-            let digits = numbers.map(|spec| self.digits_width(cx) + gap - spec.natural(metrics));
-            let digits = digits.unwrap_or_default();
-            let mut columns = resolve(
-                specs,
-                self.width.get() - digits,
-                metrics,
-                &self.layout,
-                &self.heads,
-                &blank,
-            );
-            if let Some(numbers) = columns.iter_mut().find(|column| column.spec.numbers()) {
-                numbers.width += digits;
-            }
-            columns
-        };
-        let covered = laid(COVER_GAP);
-        let covers = |column: &Resolved<S::Field>| matches!(column.spec.width, Width::Thumb);
-        self.columns = match covered.iter().any(covers) {
-            true => covered,
-            false => laid(TEXT_GAP),
-        };
+        let specs = self.source.columns();
+        let metrics = cx.theme().metrics;
+        // The numbers take the room their digits need, and the rest of the table what is left.
+        let numbers = specs.iter().zip(&blank).find(|(spec, blank)| {
+            spec.numbers() && !**blank && !self.layout.hides(spec, metrics.stacks)
+        });
+        let digits = numbers.map_or(Pixels::ZERO, |(spec, _)| {
+            self.digits_width(cx) + NUMBER_GAP - spec.natural(metrics)
+        });
+        let mut columns = resolve(
+            specs,
+            self.width.get() - digits,
+            metrics,
+            &self.layout,
+            &self.heads,
+            &blank,
+        );
+        if let Some(numbers) = columns.iter_mut().find(|column| column.spec.numbers()) {
+            numbers.width += digits;
+        }
+        self.columns = columns;
+    }
+
+    /// How many digits the column of numbers leaves room for. A search does not count, so the
+    /// columns stand still while it is typed.
+    fn digits(&self) -> u32 {
+        (self.kept.len().max(1).ilog10() + 1).max(DIGITS_LEAST)
     }
 
     /// How wide the longest row number is, so the numbers of a short list do not float far from
     /// their rows.
     fn digits_width(&self, cx: &App) -> Pixels {
-        let digits = self.order.len().max(1).ilog10() + 1;
-        let longest = cx.theme().text(Text::Small) * DIGIT * digits as f32;
-        longest.max(NUMBER_LEAST).ceil()
+        (cx.theme().text(Text::Small) * DIGIT * self.digits() as f32).ceil()
     }
 
     pub fn layout(&self) -> &Layout {
@@ -988,7 +1002,11 @@ impl<S: TableSource> TableDelegate<S> {
         if let Some(limit) = self.limit {
             kept.truncate(limit);
         }
+        let digits = self.digits();
         self.kept = kept;
+        if self.digits() != digits {
+            self.relayout(cx);
+        }
         self.search(cx);
     }
 
@@ -1849,7 +1867,7 @@ impl<S: TableSource> TableState<S> {
     fn page_rows(&self, ahead: Pixels, window: &Window, cx: &App) -> usize {
         let metrics = cx.theme().metrics;
         let row = snapped(self.delegate.row_height(metrics), window);
-        let seen = self.seen(snapped(metrics.header, window), ahead);
+        let seen = self.seen(self.delegate.head_height(window, cx), ahead);
         let band = seen.end - seen.start;
 
         ((band / row).floor() as usize).saturating_sub(1).max(1)
@@ -1875,7 +1893,7 @@ impl<S: TableSource> TableState<S> {
     fn in_view(&self, ahead: Pixels, window: &Window, cx: &App) -> Option<RangeInclusive<usize>> {
         let metrics = cx.theme().metrics;
         let row = snapped(self.delegate.row_height(metrics), window);
-        let head = snapped(metrics.header, window);
+        let head = self.delegate.head_height(window, cx);
         let seen = self.seen(head, ahead);
         if seen.end <= seen.start {
             return None;
@@ -1935,7 +1953,7 @@ impl<S: TableSource> TableState<S> {
 
         let metrics = cx.theme().metrics;
         let row = snapped(self.delegate.row_height(metrics), window);
-        let head = snapped(metrics.header, window);
+        let head = self.delegate.head_height(window, cx);
         let top = head + row * self.delegate.slot_of(display) as f32;
         let ahead = self.ahead(glided, cx);
         let seen = self.seen(head, ahead);
@@ -3132,7 +3150,7 @@ impl<S: TableSource> Render for TableState<S> {
 
         let metrics = cx.theme().metrics;
         let row = snapped(self.delegate.row_height(metrics), window);
-        let head = snapped(metrics.header, window);
+        let head = self.delegate.head_height(window, cx);
         let placeholders = self.placeholders(row, cx);
         let height = self.height(head, row, self.delegate.slots().max(placeholders));
         let pinned = snapped(self.viewport.top.clamp(Pixels::ZERO, height - head), window);
@@ -3267,7 +3285,7 @@ impl<S: TableSource> Render for TableState<S> {
             .when_some(shade, |this, shade| this.child(shade))
             // The head blocks the pointer from the scroller behind it, so it starts the
             // scroller's middle-button auto-scroll itself.
-            .when(overhead.head > 0., |this| {
+            .when(self.delegate.headed && overhead.head > 0., |this| {
                 this.child(
                     div()
                         .block_mouse_except_scroll()
@@ -3360,6 +3378,8 @@ pub trait Listing {
     fn sortables(&self, cx: &App) -> Vec<SortAxis>;
     fn cycle_sort(&self, column: &str, cx: &mut App);
     fn row_count(&self, cx: &App) -> usize;
+    /// How tall the names of the columns stand over the rows, zero for a table without them.
+    fn head_height(&self, window: &Window, cx: &App) -> Pixels;
     fn filters(&self, cx: &App) -> Vec<Filter>;
     fn filter(&self, change: FilterChange, cx: &mut App);
     fn filtering(&self, cx: &App) -> bool;
@@ -3435,6 +3455,10 @@ impl<S: TableSource> Listing for Entity<TableState<S>> {
 
     fn row_count(&self, cx: &App) -> usize {
         self.read(cx).delegate().row_count()
+    }
+
+    fn head_height(&self, window: &Window, cx: &App) -> Pixels {
+        self.read(cx).delegate().head_height(window, cx)
     }
 
     fn filters(&self, cx: &App) -> Vec<Filter> {
@@ -3630,7 +3654,7 @@ mod tests {
         }
 
         fn rows(&self, _cx: &App) -> usize {
-            10
+            100
         }
 
         fn cell(&self, _cell: Cell<Self::Field>, _cx: &mut App) -> AnyElement {
@@ -3732,6 +3756,21 @@ mod tests {
             assert_eq!(keys(&table), ["index", "title"]);
             table.set_query("", cx);
             assert_eq!(keys(&table), ["index", "title", "note"]);
+        });
+    }
+
+    #[gpui::test]
+    async fn the_numbers_widen_only_for_a_list_of_a_hundred(cx: &mut TestAppContext) {
+        cx.update(|cx| {
+            cx.set_global(Theme::dark());
+            let mut table = TableDelegate::new(Notes, px(800.), cx);
+            let mut starts = |rows: usize| {
+                table.set_limit(Some(rows), cx);
+                table.offset(1)
+            };
+            assert_eq!(starts(0), starts(99));
+            assert_eq!(starts(5), starts(99));
+            assert!(starts(100) > starts(99));
         });
     }
 

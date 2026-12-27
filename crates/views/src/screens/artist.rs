@@ -37,7 +37,6 @@ use crate::shared::picks::Picks;
 use crate::shared::shelved::Shelved;
 use crate::shared::shelves::{CardRail, PagedHead};
 use crate::shared::stage::Stage;
-use crate::shared::table_memory::TableMemory;
 use crate::shared::tracks::{
     PlaybackStatus, TrackSource, TrackTable as _, Tracks, playback_status,
 };
@@ -51,8 +50,8 @@ const LISTED_MAX: usize = 10;
 /// The favorites dialog gives two song columns enough room for titles and controls.
 const FAVORITES_WIDTH: f32 = 5.;
 
-/// The popular tracks the list can expand to. The table caps how many show, after sorting, so
-/// the collapsed list is the head of the expanded one.
+/// The popular tracks the list can expand to. The table caps how many show, so the collapsed
+/// list is the head of the expanded one.
 struct ArtistTracks {
     detail: Entity<ArtistDetail>,
 }
@@ -155,8 +154,7 @@ impl ArtistView {
             .with_liked(Sonora::global(cx).library.clone())
             .with_artist(detail.clone());
             let source = source.table(cx.weak_entity());
-            let mut delegate = TableDelegate::new(source, width, cx);
-            TableMemory::of(SECTION).recall(&settings, &mut delegate, cx);
+            let mut delegate = TableDelegate::new(source, width, cx).without_head();
             delegate.set_limit(Some(LISTED), cx);
             TableState::new(delegate, cx).follow(&scrollbar, cx)
         });
@@ -229,7 +227,7 @@ impl ArtistView {
             TableEvent::DoubleClicked(display) => this.table.play(*display, cx),
             TableEvent::Activated(display) => this.table.play_or_toggle(*display, cx),
             TableEvent::Removed => this.table.drop_picked(cx),
-            _ => this.persist(cx),
+            _ => {}
         })
         .detach();
 
@@ -270,10 +268,6 @@ impl ArtistView {
             cover_viewer,
             countdown_tick: None,
         }
-    }
-
-    fn persist(&mut self, cx: &mut Context<Self>) {
-        TableMemory::of(SECTION).store(&self.settings, &self.table, cx);
     }
 
     fn rebuild(&mut self, cx: &mut Context<Self>) {
@@ -1282,7 +1276,8 @@ fn artist_meta(listeners: Option<SharedString>, followers: Option<SharedString>)
 }
 
 /// Where the releases that pass `filter` stand among the artist's albums, newest first. A filter
-/// that lets singles through leaves out what a page of them still to come would push down.
+/// that lets singles through leaves out what a page of them still to come would push down. The
+/// whole list leaves out advance singles, which the filter for their own kind still shows.
 fn releases_in(detail: &ArtistDetail, filter: ReleaseFilter) -> impl Iterator<Item = usize> + '_ {
     let albums = match filter.matches(ReleaseType::Single) {
         true => detail.settled_albums(),
@@ -1292,6 +1287,7 @@ fn releases_in(detail: &ArtistDetail, filter: ReleaseFilter) -> impl Iterator<It
         .iter()
         .enumerate()
         .filter(move |(_, album)| filter.matches(album.release_type))
+        .filter(move |(_, album)| filter != ReleaseFilter::All || !detail.is_advance(&album.id))
         .map(|(index, _)| index)
 }
 
