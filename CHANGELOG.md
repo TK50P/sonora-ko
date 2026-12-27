@@ -26,6 +26,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Genres have colored cards of their own.
 - Shelves have page dots, and quick picks scroll sideways.
 - Page headers blend into the page as you scroll.
+- Singles from an album no longer crowd an artist's releases.
 
 ### Fixed
 
@@ -36,6 +37,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A broken or oversized cover, avatar or lyrics sheet no longer closes Sonora.
 - The page no longer jumps for a moment as Now playing opens.
 - Lyrics match the exact recording, so fewer songs show none or the wrong ones.
+- Local MP3 files no longer end early or restart when you seek.
+- The next song no longer sounds after you turn autoplay off.
 
 ## [0.55.2] - 2026-12-27
 
