@@ -21,7 +21,7 @@ body:
     id: location
     attributes:
       label: 발생 위치 (메뉴/화면 이름)
-      placeholder: "예: 설정 > 오디오 품질 > 스트리밍 설정"
+      placeholder: "예: 설정 › 재생 › 스트리밍 음질"
     validations:
       required: true
   - type: textarea
