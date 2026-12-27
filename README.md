@@ -188,7 +188,7 @@ nix run github:sonorahq/sonora/nightly
 ## 커뮤니티
 
 공식 [Discord](https://discord.gg/a8N8Tx23rV) 서버와 [Matrix](https://matrix.to/#/#sonora:nolight.dev) 공간에 언제든 참여해 보세요.
-주 소통 창구는 Discord이지만 Matrix 브리지도 함께 운영하고 있습니다.
+주 소통 창구는 Discord이며 Matrix 브리지도 함께 운영되고 있습니다. *(※ 공식 커뮤니티 채널은 **영어(English)** 위주로 운영됩니다.)*
 
 ## 번역 현황
 
