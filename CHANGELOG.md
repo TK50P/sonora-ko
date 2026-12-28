@@ -9,6 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Animated covers from Subsonic servers play on the player and headers.
 - Lyrics follow the seek bar while you drag it.
 - Pick Fluid or Classic for the seek and volume bars.
 - Create smart playlists, folders and imports from the New playlist button.
@@ -16,8 +17,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Home has a row of stations and smart playlists.
 - Recents lists what you played in other apps on Deezer and Subsonic servers.
 - Songs you play on Deezer show in your Deezer history.
+- Album pages list the other versions of the album.
 - Account profiles with music, links and a follow button where the service has them.
 - See who follows an account and whom it follows.
+- Show your provider's logo or your profile picture on the account button.
+- Show all on an artist lists every song of theirs, newest release first.
+- Hide cover art in song lists from the column menu.
+- Themes can follow your system's accent color.
 
 ### Changed
 
@@ -26,7 +32,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Genres have colored cards of their own.
 - Shelves have page dots, and quick picks scroll sideways.
 - Page headers blend into the page as you scroll.
+- Covers have a thin outline, so black and white ones stand out.
+- An artist's releases show each album once, in its plain version.
 - Singles from an album no longer crowd an artist's releases.
+- An artist's favorites open as a page you can sort and filter.
+- The German translation is complete again.
 
 ### Fixed
 
@@ -39,6 +49,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Lyrics match the exact recording, so fewer songs show none or the wrong ones.
 - Local MP3 files no longer end early or restart when you seek.
 - The next song no longer sounds after you turn autoplay off.
+- Songs no longer restart or skip as a Spotify Jam ends.
+- Opening the mini player on Windows no longer closes Sonora.
+- Internet radio stations play even when your music server is unreachable.
+- Chinese and Japanese suggestions open beside the caret from the first letter.
+- Plex artists list their singles, EPs, live albums and compilations.
+- Lyrics are found for songs with a featured artist in the title.
+- Playlist songs no longer turn into queued songs when Soloist plays.
+- Apple Music songs keep playing after the connection drops.
+- Radio stations show Cyrillic song titles correctly.
+- Local songs without an album tag share one album per folder.
 
 ## [0.55.2] - 2026-12-27
 

@@ -93,6 +93,7 @@ enum Slot {
     Stations,
     Theme,
     Adaptive,
+    SystemAccent,
     CommunityThemes,
     Icons,
     Corners,
@@ -177,6 +178,7 @@ enum Slot {
     LaunchAtLogin,
     Provider,
     Panels,
+    AccountIcon,
     RowSize,
     Language,
     Tray,
@@ -1049,6 +1051,10 @@ impl SettingsView {
             ),
             Slot::Provider => (t!("settings-provider"), t!("settings-provider-detail")),
             Slot::Panels => (t!("panels-customize"), t!("settings-panels-detail")),
+            Slot::AccountIcon => (
+                t!("settings-account-icon"),
+                t!("settings-account-icon-detail"),
+            ),
             Slot::RowSize => (t!("settings-row-size"), t!("settings-row-size-detail")),
             Slot::Language => (t!("settings-language"), t!("settings-language-detail")),
             Slot::Tray => (
@@ -1083,6 +1089,10 @@ impl SettingsView {
             Slot::SubsonicLibrary => (t!("settings-subsonic-library"), SharedString::default()),
             Slot::Theme => (t!("settings-theme"), t!("settings-theme-detail")),
             Slot::Adaptive => (t!("settings-adaptive"), t!("settings-adaptive-detail")),
+            Slot::SystemAccent => (
+                t!("settings-system-accent"),
+                t!("settings-system-accent-detail"),
+            ),
             Slot::CommunityThemes => (
                 t!("settings-theme-explore"),
                 t!("settings-theme-explore-detail"),
@@ -1402,6 +1412,7 @@ impl SettingsView {
             Slot::LaunchAtLogin => self.launch_at_login_row(cx),
             Slot::Provider => self.provider_row(cx),
             Slot::Panels => self.panels_row(cx),
+            Slot::AccountIcon => self.account_icon_row(cx),
             Slot::RowSize => self.row_size_row(cx),
             Slot::Language => self.language_row(cx),
             Slot::Tray => self.tray_row(cx),
@@ -1417,6 +1428,7 @@ impl SettingsView {
             Slot::Stations => self.stations(cx),
             Slot::Theme | Slot::Icons | Slot::Corners => div().into_any_element(),
             Slot::Adaptive => self.adaptive_row(cx),
+            Slot::SystemAccent => self.system_accent_row(cx),
             Slot::CommunityThemes => self.community_themes_row(cx),
             Slot::Ambient => self.ambient_row(cx),
             Slot::Visualizer => self.visualizer_row(cx),

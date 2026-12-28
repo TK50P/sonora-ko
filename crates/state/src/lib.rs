@@ -1,6 +1,8 @@
+mod accent;
 mod ahead;
 mod ai_filter;
 mod artist;
+mod artist_songs;
 mod autostart;
 mod challenge;
 mod comments;
@@ -35,6 +37,7 @@ mod potoken;
 mod profile;
 mod queue;
 mod radio_stations;
+mod recent;
 mod releases;
 mod remote;
 mod reposts;
@@ -63,6 +66,7 @@ pub use ai_filter::AiFilter;
 pub use archive::equalizer::{DeviceRule, RuleDevice, Sound};
 pub use archive::stations::{Keeper, Listed};
 pub use artist::{ArtistDetail, ArtistDetailEvent};
+pub use artist_songs::ArtistSongs;
 pub use autostart::Autostart;
 pub use comments::{Comments, CommentsState};
 pub use contributors::{Contributor, Contributors};
@@ -107,12 +111,13 @@ pub use people::People;
 pub use pins::{PinSort, Pins, pinned_item, pinned_track, station_pin};
 pub use playback::{PinOrigin, Playback, PlaybackState, PositionTick, ScrubTick, Unreachable};
 pub use portraits::Portraits;
-pub use profile::Profile;
+pub use profile::{Followed, Profile};
 pub use queue::{
     Queue, QueueKind, QueuePlacement, QueuePosition, QueueSections, QueueSlot, QueueView,
     RemoteQueuePick, Resume, Stub,
 };
 pub use radio_stations::RadioStations;
+pub use recent::Recent;
 pub use releases::{Releases, ReleasesState};
 pub use remote::{Remote, attach as attach_remote};
 pub use reposts::Reposts;
@@ -125,7 +130,7 @@ pub use search::{Picked, Search};
 pub use seeking::{Place, Scrub};
 pub use session::{ProviderInfo, Session, SessionEvent, SessionState, Source};
 pub use settings::{
-    AppSettings, ConnectName, DiscordBadge, DiscordDisplay, DiscordName, FilterValue,
+    AccountIcon, AppSettings, ConnectName, DiscordBadge, DiscordDisplay, DiscordName, FilterValue,
     FullscreenControlsAutohide, PageWidth, PlayerBarIsland, PlayerBarLayout, Reloaded, SYSTEM_FONT,
     SeekBarStyle, SideTab, ThemeFamily, ThemeOffer, ThemeVariant, VisualizerScreens,
     equalizer_profile_label, mini_player_placement, remember_mini_player, remember_window,
@@ -376,6 +381,7 @@ pub fn init(
     let settings = cx.new(|cx| {
         let mut settings = AppSettings::load(database.clone());
         settings.watch_files(cx);
+        accent::watch(cx);
         settings.report_broken(cx);
         settings.save_state_on_quit(cx);
         settings

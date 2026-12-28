@@ -158,6 +158,7 @@ tray-pause = Pause
 # table columns
 column-played-at = Played
 column-index = #
+column-cover = Cover
 column-title = Title
 column-artist = Artist
 column-album = Album
@@ -186,6 +187,7 @@ history-clear-title = Clear listening history
 history-clear-confirm = Every play is removed from this device. This cannot be undone.
 filter-library = Filter your library
 filter-album = Filter album tracks
+filter-artist-songs = Filter this artist's songs
 filter-reset = Reset filters
 filter-duration = Duration
 filter-year = Year

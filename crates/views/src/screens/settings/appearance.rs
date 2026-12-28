@@ -8,7 +8,7 @@ use gpui::{
 };
 use i18n::t;
 use router::{Destination, navigate};
-use state::{Outcome, SYSTEM_FONT, Toasts};
+use state::{AccountIcon, Outcome, SYSTEM_FONT, Toasts};
 use ui::{
     ActiveTheme as _, Button, Label, Look, MAX_FONT, MAX_SCALE, MAX_TRANSPARENCY, MIN_FONT,
     MIN_SCALE, MenuItem, OptionCard, Pace, Picker, Rounding, RowSize, SCALE_STEP, Scrubber,
@@ -41,9 +41,11 @@ impl SettingsView {
     /// reads and moves, and how the window looks on the desktop.
     pub(super) fn appearance_groups(&self) -> Vec<Group> {
         vec![
-            Group::new("settings-theme")
-                .cards(Slot::Theme)
-                .rows([Slot::Adaptive, Slot::CommunityThemes]),
+            Group::new("settings-theme").cards(Slot::Theme).rows([
+                Slot::Adaptive,
+                Slot::SystemAccent,
+                Slot::CommunityThemes,
+            ]),
             Group::new("settings-icons").cards(Slot::Icons),
             Group::new("settings-corners").cards(Slot::Corners),
             Group::new("settings-group-interface").rows([
@@ -52,6 +54,7 @@ impl SettingsView {
                 Slot::RowSize,
                 Slot::Motion,
                 Slot::Pace,
+                Slot::AccountIcon,
                 Slot::Panels,
             ]),
             Group::new("settings-group-window").rows(
@@ -647,6 +650,19 @@ impl SettingsView {
         .into_any_element()
     }
 
+    pub(super) fn system_accent_row(&self, cx: &mut Context<Self>) -> AnyElement {
+        let on = self.settings.read(cx).system_accent();
+
+        Row::switch(
+            t!("settings-system-accent"),
+            Switch::new("system-accent", on).on_click(cx.listener(move |this, _, _, cx| {
+                this.settings
+                    .update(cx, |settings, cx| settings.set_system_accent(!on, cx));
+            })),
+        )
+        .into_any_element()
+    }
+
     /// The rows about the window's own frame, which differ by platform.
     fn decoration_slots() -> Vec<Slot> {
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
@@ -678,6 +694,28 @@ impl SettingsView {
         .flex_none();
 
         Row::tabs(t!("settings-row-size"), choices).into_any_element()
+    }
+
+    /// What the account button in the title bar shows, as one segmented control.
+    pub(super) fn account_icon_row(&self, cx: &mut Context<Self>) -> AnyElement {
+        let chosen = self.settings.read(cx).account_icon();
+        let choices = ui::TabBar::segmented(
+            "account-icon",
+            AccountIcon::ALL.map(|icon| (icon, i18n::lookup(icon.key(), None))),
+            chosen,
+            cx.listener(|this, icon: &AccountIcon, _, cx| {
+                let icon = *icon;
+                this.settings
+                    .update(cx, |settings, cx| settings.set_account_icon(icon, cx));
+            }),
+        )
+        .flex_none();
+        Row::new(
+            t!("settings-account-icon"),
+            choices.name(t!("settings-account-icon")).into_any_element(),
+        )
+        .detail(t!("settings-account-icon-detail"))
+        .into_any_element()
     }
 
     /// The way into the customize page, where the bars are arranged.

@@ -262,7 +262,7 @@ impl Page {
         let height = laid.map_or(Pixels::MAX, |table| table.size.height);
         let passed = scrolled(scroll) - lead - above + covered;
         let mut viewport = Viewport::measured(passed, scroll.bounds().size.height, window)
-            .covered(Chrome::bottom(cx));
+            .covered(Chrome::foot_room(Pixels::ZERO, cx));
         // Measured whole first, since a hero taller than a short window leaves the rows less
         // than nothing, which is no reason to take the window for not laid out yet. The height
         // stays below zero then: the table finds the window's bottom edge from it.
@@ -276,14 +276,17 @@ impl Page {
         }
     }
 
-    /// The padding the caller gave the top of the page, which is where the first child starts.
+    /// The padding the caller gave the top of the page, on the device pixel it is laid out on,
+    /// which is where the first child starts.
     fn lead(&mut self, window: &Window) -> Pixels {
-        self.scroller
+        let lead = self
+            .scroller
             .style()
             .padding
             .top
             .unwrap_or_default()
-            .to_pixels(Pixels::ZERO.into(), window.rem_size())
+            .to_pixels(Pixels::ZERO.into(), window.rem_size());
+        window.pixel_snap(lead)
     }
 }
 
@@ -434,6 +437,7 @@ impl RenderOnce for Page {
         let scroller = self
             .scroller
             .bottom_inset(Chrome::track_bottom(cx))
+            .foot_room(Chrome::foot_room(Pixels::ZERO, cx))
             .top_inset(top)
             .children(parts)
             .when(tabled, Scroller::manual_presentation)
