@@ -99,7 +99,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
  "wire",
 ]
@@ -130,10 +130,6 @@ dependencies = [
  "cpufeatures 0.3.2",
  "zeroize",
 ]
-
-[[package]]
-name = "agent"
-version = "0.55.1"
 
 [[package]]
 name = "agent"
@@ -346,7 +342,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sound",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
  "widevine",
 ]
@@ -437,7 +433,7 @@ name = "artwork"
 version = "0.55.1"
 source = "git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289#107daffbbd69855f73b04e757330c5035e34d289"
 dependencies = [
- "agent 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "agent",
  "anyhow",
  "fastrand",
  "log",
@@ -445,7 +441,7 @@ dependencies = [
  "reqwest 0.13.5",
  "serde",
  "serde_json",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
  "ytmusic",
 ]
@@ -1846,7 +1842,7 @@ name = "deezer"
 version = "0.55.1"
 source = "git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289#107daffbbd69855f73b04e757330c5035e34d289"
 dependencies = [
- "agent 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "agent",
  "anyhow",
  "async-trait",
  "blowfish",
@@ -1863,7 +1859,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sound",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
 ]
 
@@ -3936,7 +3932,7 @@ name = "jellyfin"
 version = "0.55.1"
 source = "git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289#107daffbbd69855f73b04e757330c5035e34d289"
 dependencies = [
- "agent 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "agent",
  "anyhow",
  "async-trait",
  "base64 0.23.1",
@@ -3954,7 +3950,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sound",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
  "tokio-tungstenite",
 ]
@@ -4454,7 +4450,7 @@ name = "lyric-sources"
 version = "0.55.1"
 source = "git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289#107daffbbd69855f73b04e757330c5035e34d289"
 dependencies = [
- "agent 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "agent",
  "anyhow",
  "async-trait",
  "base64 0.23.1",
@@ -4466,7 +4462,7 @@ dependencies = [
  "serde",
  "serde-saphyr",
  "serde_json",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
 ]
 
@@ -4771,7 +4767,7 @@ dependencies = [
  "serde_json",
  "sound",
  "tempfile",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
  "widevine",
 ]
@@ -5894,7 +5890,7 @@ name = "plex"
 version = "0.55.1"
 source = "git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289#107daffbbd69855f73b04e757330c5035e34d289"
 dependencies = [
- "agent 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "agent",
  "anyhow",
  "async-trait",
  "engine",
@@ -5909,7 +5905,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sound",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
 ]
 
@@ -6834,7 +6830,7 @@ dependencies = [
  "reqwest 0.13.5",
  "serde",
  "serde_json",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
  "tokio-tungstenite",
 ]
@@ -7145,7 +7141,7 @@ name = "scrobble"
 version = "0.55.1"
 source = "git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289#107daffbbd69855f73b04e757330c5035e34d289"
 dependencies = [
- "agent 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "agent",
  "anyhow",
  "async-trait",
  "fastrand",
@@ -7159,7 +7155,7 @@ dependencies = [
  "reqwest 0.13.5",
  "serde",
  "serde_json",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
 ]
 
@@ -7538,7 +7534,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
  "tokio-tungstenite",
 ]
@@ -7547,7 +7543,7 @@ dependencies = [
 name = "sonora"
 version = "1.0.0"
 dependencies = [
- "agent 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "agent",
  "anyhow",
  "apple",
  "block2 0.6.2",
@@ -7608,9 +7604,10 @@ dependencies = [
 [[package]]
 name = "sound"
 version = "0.55.1"
+source = "git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289#107daffbbd69855f73b04e757330c5035e34d289"
 dependencies = [
  "aes",
- "agent 0.55.1",
+ "agent",
  "alsa",
  "anyhow",
  "ape-decoder",
@@ -7638,7 +7635,7 @@ dependencies = [
  "symphonia",
  "symphonia-adapter-libopus",
  "tempfile",
- "tls 0.55.1",
+ "tls",
  "tokio",
  "windows",
 ]
@@ -7648,7 +7645,7 @@ name = "soundcloud"
 version = "0.55.1"
 source = "git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289#107daffbbd69855f73b04e757330c5035e34d289"
 dependencies = [
- "agent 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "agent",
  "anyhow",
  "async-trait",
  "base64 0.23.1",
@@ -7664,7 +7661,7 @@ dependencies = [
  "serde_json",
  "sound",
  "sys-locale",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
  "widevine",
 ]
@@ -7748,7 +7745,7 @@ version = "0.55.1"
 source = "git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289#107daffbbd69855f73b04e757330c5035e34d289"
 dependencies = [
  "aes",
- "agent 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "agent",
  "anyhow",
  "async-trait",
  "base64 0.23.1",
@@ -7949,7 +7946,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sound",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
 ]
 
@@ -8313,7 +8310,7 @@ name = "tidal"
 version = "0.55.1"
 source = "git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289#107daffbbd69855f73b04e757330c5035e34d289"
 dependencies = [
- "agent 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "agent",
  "anyhow",
  "async-trait",
  "base64 0.23.1",
@@ -8332,7 +8329,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sound",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
 ]
 
@@ -8441,16 +8438,6 @@ name = "tinyvec"
 version = "1.13.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
-
-[[package]]
-name = "tls"
-version = "0.55.1"
-dependencies = [
- "log",
- "reqwest 0.13.5",
- "rustls",
- "rustls-platform-verifier",
-]
 
 [[package]]
 name = "tls"
@@ -9662,7 +9649,7 @@ name = "widevine"
 version = "0.55.1"
 source = "git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289#107daffbbd69855f73b04e757330c5035e34d289"
 dependencies = [
- "agent 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "agent",
  "anyhow",
  "cc",
  "dirs 7.0.0",
@@ -9676,7 +9663,7 @@ dependencies = [
  "sha2",
  "smallvec",
  "tempfile",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
  "windows-sys 0.61.2",
 ]
@@ -10180,7 +10167,7 @@ dependencies = [
  "sha1 0.11.0",
  "sha2",
  "sound",
- "tls 0.55.1 (git+https://github.com/sonorahq/sonora-core?rev=107daffbbd69855f73b04e757330c5035e34d289)",
+ "tls",
  "tokio",
  "tokio-rustls",
  "ytmusic",
