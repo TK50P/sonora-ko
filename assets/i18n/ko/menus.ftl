@@ -31,8 +31,8 @@ menu-move-to-folder = 폴더로 이동
 menu-folder-top = 폴더 없음
 menu-view-details = 상세 정보 보기
 menu-copy-link = 링크 복사
-menu-copy-link-universal = Sonora
-menu-copy-link-universal-hint = sono.rs를 통해 모든 서비스에서 열기
+menu-copy-link-universal = sono.rs
+menu-copy-link-universal-hint = 모든 서비스에서 열기
 menu-copy-local-path = 로컬 경로
 menu-select-all = 전체 선택
 menu-remove-from-queue = 재생 목록에서 제거
@@ -178,18 +178,21 @@ cover-copy-address = 이미지 주소 복사
 
 # confirm
 confirm-delete-track-files-title = 트랙 파일을 삭제하시겠습니까?
-confirm-delete-track-files = 파일이 디스크에서 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.
+confirm-delete-track-files = { $count ->
+    [one] 파일이 디스크에서 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.
+   *[other] 파일 { $count }개가 디스크에서 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.
+    }
 confirm-uninstall-widevine-title = Widevine 모듈을 제거하시겠습니까?
-confirm-uninstall-widevine = Sonora가 Google에서 다운로드한 복사본을 삭제합니다. 다시 다운로드할 때까지 Apple Music 트랙을 재생할 수 없습니다.
+confirm-uninstall-widevine = Sonora가 Google에서 다운로드한 복사본을 삭제합니다. 다시 다운로드할 때까지 { -protected-tracks } 재생이 중단됩니다.
 confirm-remove-soloist-title = Soloist를 제거하시겠습니까?
 confirm-remove-soloist = Sonora가 Soloist 프로그램, API 키 및 로그인 정보를 삭제합니다. Spotify는 다시 내장 플레이어를 사용하게 됩니다.
 confirm-remove-downloads-title = 모든 다운로드 항목을 제거하시겠습니까?
 confirm-remove-downloads = 모든 서비스에서 다운로드한 모든 곡이 이 컴퓨터에서 삭제됩니다. 다시 다운로드하기 전까지는 스트리밍으로 재생됩니다.
-confirm-delete-named = “{ $name }”을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
+confirm-delete-named = “{ $name }” 항목을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
 confirm-delete-comment-title = 이 댓글을 삭제하시겠습니까?
-confirm-delete-comment = 모든 사용자에게 이 곡의 댓글이 삭제되며, 이 작업은 되돌릴 수 없습니다.
+confirm-delete-comment = 모든 사용자에게서 이 댓글이 삭제되며, 이 작업은 되돌릴 수 없습니다.
 confirm-remove-friend-title = { $name }님과 친구를 끊으시겠습니까?
 confirm-remove-friend = 회원님과 { $name }님은 친구 목록에서 서로를 더 이상 볼 수 없습니다. 공개 프로필은 누구나 계속 볼 수 있습니다. 다시 친구가 되려면 한쪽이 새 요청을 보내야 합니다.
 confirm-open-website-title = 웹사이트를 여시겠습니까?
-confirm-open-website = 브라우저에서 { $url }을(를) 엽니다.
+confirm-open-website = 브라우저에서 { $url } 주소를 엽니다.
 confirm-continue = 계속
