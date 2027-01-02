@@ -1,6 +1,6 @@
 #[cfg(any(target_os = "macos", windows))]
 mod native;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
 mod sni;
 
 use std::sync::Arc;
@@ -16,7 +16,7 @@ use tokio::sync::mpsc::{self, UnboundedReceiver};
 
 #[cfg(any(target_os = "macos", windows))]
 use native::Icon;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
 use sni::Icon;
 
 const CAPTION_LIMIT: usize = 26;

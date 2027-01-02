@@ -18,7 +18,7 @@ mod thumbbar;
 mod tray;
 #[cfg(windows)]
 mod window_title;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
 mod x11_icon;
 
 use std::path::PathBuf;
@@ -441,19 +441,19 @@ fn toggle_window(cx: &mut App) {
 /// Brings the window back from the tray. Linux reopens a window that is there but hidden, since a
 /// Wayland compositor raises a window only for an activation token the tray never hands over.
 fn reveal_window(visible: Option<bool>, cx: &mut App) {
-    if cfg!(target_os = "linux") && visible == Some(false) {
+    if cfg!(any(target_os = "linux", target_os = "freebsd")) && visible == Some(false) {
         hide_window(cx);
     }
     show_window(cx);
 }
 
 /// Linux closes the window into the tray, since a Wayland compositor may not minimize at all.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
 fn hide_window(cx: &mut App) {
     actions::hide_to_tray(cx);
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
 fn hide_window(cx: &mut App) {
     if let Some(window) = main_window(cx) {
         window
@@ -675,7 +675,7 @@ fn open_window(cx: &mut App) -> gpui::Task<()> {
             ..Default::default()
         },
         |window, cx| {
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "freebsd"))]
             x11_icon::install(window);
             window.set_rem_size(cx.theme().font_size);
             window.set_zoom(Sonora::global(cx).settings.read(cx).interface_scale(), cx);

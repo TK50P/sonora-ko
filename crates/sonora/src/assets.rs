@@ -24,7 +24,7 @@ const APP_ICON_SVG: &[u8] = artwork!("windows/sonora.svg");
 const APP_ICON_SVG: &[u8] = artwork!("linux/sonora.svg");
 
 /// RGBA icon sizes shared by X11 windows and status notifier pixmaps.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
 pub const LINUX_ICONS: &[(u32, &[u8])] = &[
     (16, artwork!("linux/icons/hicolor/16x16/apps/sonora.png")),
     (22, artwork!("linux/icons/hicolor/22x22/apps/sonora.png")),

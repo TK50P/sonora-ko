@@ -46,7 +46,7 @@ impl Fetch {
 
 /// Extracts the host from the absolute HTTP(S) urls a webview reports as its source. macOS reads it
 /// off `NSURL` instead and never comes here.
-#[cfg(any(target_os = "windows", target_os = "linux"))]
+#[cfg(any(target_os = "windows", target_os = "linux", target_os = "freebsd"))]
 pub(crate) fn host(url: &str) -> Option<String> {
     let (_, rest) = url.split_once("://")?;
     let authority = rest.split(['/', '?', '#']).next()?;

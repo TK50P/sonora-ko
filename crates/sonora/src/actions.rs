@@ -16,14 +16,14 @@ const FONT_STEP: f32 = 1.;
 
 /// Present while a tray click closes the window, so Sonora stays in the tray even with close to
 /// tray turned off.
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+#[cfg_attr(not(any(target_os = "linux", target_os = "freebsd")), allow(dead_code))]
 struct HidingToTray;
 
 impl Global for HidingToTray {}
 
 /// Closes the window into the tray. Sonora keeps running whatever the close to tray setting says,
 /// since the tray it was hidden from brings it back.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
 pub fn hide_to_tray(cx: &mut App) {
     let Some(window) = cx.windows().first().copied() else {
         return;

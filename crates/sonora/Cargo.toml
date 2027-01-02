@@ -53,12 +53,16 @@ interprocess.workspace = true
 image.workspace = true
 blocking.workspace = true
 
-[target.'cfg(target_os = "linux")'.dependencies]
+[target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]
 libc.workspace = true
 ksni.workspace = true
 raw-window-handle.workspace = true
 x11rb.workspace = true
 zbus.workspace = true
+
+# rquickjs-sys does not ship pre-generated bindings for FreeBSD (aarch64).
+[target.'cfg(target_os = "freebsd")'.dependencies]
+rquickjs-sys = { version = "0.15", features = ["bindgen"] }
 
 [target.'cfg(any(target_os = "macos", windows))'.dependencies]
 tray-icon.workspace = true

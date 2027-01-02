@@ -35,7 +35,7 @@ dirs.workspace = true
 webview2-com.workspace = true
 windows.workspace = true
 
-[target.'cfg(target_os = "linux")'.dependencies]
+[target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]
 libc.workspace = true
 
 [lints]
