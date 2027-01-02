@@ -69,7 +69,8 @@ impl Requirements {
             this.update(cx, |this, cx| {
                 this.task = None;
                 this.bridge = bridge;
-                this.web_engine = web_engine && cfg!(any(target_os = "linux", target_os = "freebsd"));
+                this.web_engine =
+                    web_engine && cfg!(any(target_os = "linux", target_os = "freebsd"));
                 cx.notify();
             })
             .ok();
