@@ -239,6 +239,16 @@ thread_local! {
 pub(crate) fn supported() -> bool {
     static INSTALLED: OnceLock<bool> = OnceLock::new();
     *INSTALLED.get_or_init(|| {
+        #[cfg(target_os = "freebsd")]
+        let probed = std::env::current_exe().and_then(|exe| {
+            std::process::Command::new(exe)
+                .arg(crate::PROBE)
+                .stdin(std::process::Stdio::null())
+                .stdout(std::process::Stdio::null())
+                .stderr(std::process::Stdio::null())
+                .status()
+        });
+        #[cfg(not(target_os = "freebsd"))]
         let probed = std::process::Command::new("/proc/self/exe")
             .arg(crate::PROBE)
             .stdin(std::process::Stdio::null())
